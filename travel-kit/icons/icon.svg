@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a56db"/>
+      <stop offset="100%" stop-color="#0f3a8e"/>
+    </linearGradient>
+  </defs>
+  <!-- 圆形背景 -->
+  <circle cx="256" cy="256" r="240" fill="url(#bg)"/>
+  <!-- 盾牌轮廓 -->
+  <path d="M256 96 L376 144 L376 272 Q376 360 256 416 Q136 360 136 272 L136 144 Z"
+        fill="none" stroke="#fff" stroke-width="20" stroke-linejoin="round"/>
+  <!-- 对勾 -->
+  <path d="M208 260 L244 296 L308 220"
+        fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 星星（代表申根） -->
+  <circle cx="420" cy="100" r="24" fill="#fbbf24"/>
+  <path d="M420 76 l6 18 h18 l-15 11 6 18 -15-11-15 11 6-18-15-11h18z" fill="#fbbf24"/>
+</svg>

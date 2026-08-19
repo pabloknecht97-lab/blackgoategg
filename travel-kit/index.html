@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="申根随行">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f1e8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161a16">
+  <meta name="color-scheme" content="light dark">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>申根随行 — Schengen Go</title>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===== 顶部栏 ===== -->
+  <header id="app-header" class="safe-top">
+    <button id="back-btn" class="icon-btn" aria-label="返回">‹</button>
+    <h1 id="app-title">申根随行</h1>
+    <div id="header-right"><span id="status-dot" class="hidden"></span></div>
+  </header>
+
+  <main id="app-content">
+
+    <!-- ============================== -->
+    <!-- 首页                              -->
+    <!-- ============================== -->
+    <section id="view-home" class="view active">
+      <!-- 随行宠物 · 首页场景 -->
+      <div class="parrot-hero">
+        <div class="parrot-stage">
+          <div class="pet pet-hero pet-bob">
+            <img class="pet-frame" src="assets/pets/hero-open.png" alt="旅客花花和随行助手小玄">
+            <img class="pet-frame pet-blink" src="assets/pets/hero-blink.png" alt="" aria-hidden="true">
+          </div>
+        </div>
+        <div class="parrot-bubble-wrap">
+          <div class="parrot-bubble" id="parrot-bubble">你好呀，我是小玄，这一路我替你和花花盯着重要的事。</div>
+          <div class="parrot-name">随行助手 · 小玄（玄凤鹦鹉）</div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <!-- 应急卡 -->
+        <div class="module-card card-emerg" onclick="navigate('emergency')" tabindex="0" role="button" aria-label="应急卡">
+          <div class="card-icon-wrap"><span class="card-icon">🆘</span></div>
+          <div class="card-label">
+            <span class="card-title">应急卡</span>
+            <span class="card-desc">紧急号码 · 求助短语 · 离线可用</span>
+          </div>
+          <span class="card-arrow">›</span>
+        </div>
+
+        <!-- 证件保险柜 -->
+        <div class="module-card card-vault" onclick="navigate('vault')" tabindex="0" role="button" aria-label="证件保险柜">
+          <div class="card-icon-wrap"><span class="card-icon">🔐</span></div>
+          <div class="card-label">
+            <span class="card-title">证件保险柜</span>
+            <span class="card-desc">护照 · 签证页 · 保险单 · 加密存储</span>
+          </div>
+          <span class="card-arrow">›</span>
+        </div>
+
+        <!-- 退税跟踪 -->
+        <div class="module-card card-tax" onclick="navigate('taxrefund')" tabindex="0" role="button" aria-label="退税跟踪">
+          <div class="card-icon-wrap"><span class="card-icon">💰</span></div>
+          <div class="card-label">
+            <span class="card-title">退税跟踪</span>
+            <span class="card-desc">Global Blue · Planet · 到期提醒 · 汇率参考</span>
+          </div>
+          <span class="card-arrow">›</span>
+        </div>
+
+        <!-- 挪威过路费 -->
+        <div class="module-card card-toll" onclick="navigate('toll')" tabindex="0" role="button" aria-label="挪威过路费">
+          <div class="card-icon-wrap"><span class="card-icon">🚗</span></div>
+          <div class="card-label">
+            <span class="card-title">挪威过路费</span>
+            <span class="card-desc">AutoPASS · 费用估算 · 租车套餐对比</span>
+          </div>
+          <span class="card-arrow">›</span>
+        </div>
+      </div>
+
+      <!-- 底部快速状态 -->
+      <div id="quick-status" class="hidden">
+        <div class="qs-title">快捷状态</div>
+        <div id="qs-content"></div>
+      </div>
+
+      <p class="footer-note">数据仅存储在本设备，不联网上传</p>
+    </section>
+
+    <!-- ============================== -->
+    <!-- 应急卡                            -->
+    <!-- ============================== -->
+    <section id="view-emergency" class="view">
+      <div class="emerg-content">
+        <!-- 国家选择 -->
+        <div class="country-selector">
+          <button class="country-btn active" data-country="germany" onclick="setEmergencyCountry('germany')">🇩🇪 德国</button>
+          <button class="country-btn" data-country="norway" onclick="setEmergencyCountry('norway')">🇳🇴 挪威</button>
+          <button class="country-btn" data-country="general" onclick="setEmergencyCountry('general')">🇪🇺 通用</button>
+        </div>
+
+        <!-- SOS 大按钮 -->
+        <button id="sos-btn" onclick="sosAlert()">SOS</button>
+
+        <!-- 紧急号码 -->
+        <div id="emerg-numbers" class="emerg-section">
+          <h3>📞 紧急电话</h3>
+          <div id="emerg-numbers-list"></div>
+        </div>
+
+        <!-- 使馆信息 -->
+        <div id="emerg-embassy" class="emerg-section">
+          <h3>🏛️ 中国驻当地使领馆</h3>
+          <div id="emerg-embassy-list"></div>
+        </div>
+
+        <!-- 求助短语 -->
+        <div class="emerg-section">
+          <h3>💬 求助短语</h3>
+          <div id="phrase-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- 证件保险柜                        -->
+    <!-- ============================== -->
+    <section id="view-vault" class="view">
+      <!-- PIN 锁屏 -->
+      <div id="vault-lock" class="vault-gate">
+        <div class="pet pet-guard pet-bob">
+          <img class="pet-frame" src="assets/pets/parrot-open.png" alt="看门的小玄">
+          <img class="pet-frame pet-blink" src="assets/pets/parrot-blink.png" alt="" aria-hidden="true">
+        </div>
+        <p id="vault-lock-msg" class="lock-msg">保险柜由我看着呢，输 PIN 才让花花开箱</p>
+        <div class="pin-dots" id="vault-pin-dots">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <div class="pin-pad" id="vault-pin-pad"></div>
+        <button id="vault-setup-btn" class="btn-secondary hidden" onclick="vaultSetupMode()">设置新 PIN</button>
+      </div>
+
+      <!-- 保险柜内容 -->
+      <div id="vault-content" class="hidden">
+        <div class="section-actions">
+          <span id="vault-count">0 个证件</span>
+          <button class="btn-primary" onclick="vaultAdd()">+ 添加</button>
+        </div>
+        <div id="vault-list" class="vault-list"></div>
+        <div id="vault-empty" class="empty-state">
+          <div class="pet pet-scene pet-bob">
+            <img class="pet-frame" src="assets/pets/scene-vault-open.png" alt="花花抱着护照，小玄在旁边">
+            <img class="pet-frame pet-blink" src="assets/pets/scene-vault-blink.png" alt="" aria-hidden="true">
+          </div>
+          <p>保险柜还空着呢</p>
+          <p class="empty-hint">拍张护照信息页存进来吧，我替你们保密——照片只加密存在这台设备上</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- 退税跟踪                          -->
+    <!-- ============================== -->
+    <section id="view-taxrefund" class="view">
+      <!-- 汇总 -->
+      <div id="tax-summary" class="tax-summary">
+        <div class="tax-summary-item">
+          <span class="ts-label">总计退税</span>
+          <span id="tax-total" class="ts-value">€0</span>
+        </div>
+        <div class="tax-summary-item">
+          <span class="ts-label">已到账</span>
+          <span id="tax-received" class="ts-value ts-ok">€0</span>
+        </div>
+        <div class="tax-summary-item">
+          <span class="ts-label">进行中</span>
+          <span id="tax-pending" class="ts-value ts-warn">0 笔</span>
+        </div>
+      </div>
+
+      <!-- 到期预警 -->
+      <div id="tax-expiry-warn" class="tax-expiry-bar hidden">
+        <span>⚠️ </span><span id="tax-expiry-text"></span>
+      </div>
+
+      <!-- 操作栏 -->
+      <div class="section-actions">
+        <span id="tax-count">0 张退税单</span>
+        <button class="btn-primary" onclick="taxAdd()">+ 添加</button>
+      </div>
+
+      <!-- 列表 -->
+      <div id="tax-list" class="tax-list"></div>
+      <div id="tax-empty" class="empty-state">
+        <div class="pet pet-scene pet-bob">
+          <img class="pet-frame" src="assets/pets/scene-tax-open.png" alt="花花拎着购物袋，小玄站在袋子上">
+          <img class="pet-frame pet-blink" src="assets/pets/scene-tax-blink.png" alt="" aria-hidden="true">
+        </div>
+        <p>还没有退税单</p>
+        <p class="empty-hint">结账时记得开口要退税单，拍给我，我帮花花算日子、盯状态</p>
+      </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- 挪威过路费                        -->
+    <!-- ============================== -->
+    <section id="view-toll" class="view">
+      <!-- 汇总 -->
+      <div id="toll-summary" class="toll-summary">
+        <div class="toll-summary-item">
+          <span class="ts-label">估算总额</span>
+          <span id="toll-total" class="ts-value">kr0</span>
+        </div>
+        <div class="toll-summary-item">
+          <span class="ts-label">记录路段</span>
+          <span id="toll-count" class="ts-value">0</span>
+        </div>
+        <div class="toll-summary-item">
+          <span class="ts-label">vs 租车套餐</span>
+          <span id="toll-vs-package" class="ts-value ts-warn">—</span>
+        </div>
+      </div>
+
+      <!-- 操作栏 -->
+      <div class="section-actions">
+        <span id="toll-subtitle">点击 + 添加行驶路段</span>
+        <button class="btn-primary" onclick="tollAdd()">+ 添加</button>
+      </div>
+
+      <!-- 列表 -->
+      <div id="toll-list" class="toll-list"></div>
+      <div id="toll-empty" class="empty-state">
+        <div class="pet pet-scene pet-bob">
+          <img class="pet-frame" src="assets/pets/scene-toll-open.png" alt="花花和小汽车，小玄站在车顶上">
+          <img class="pet-frame pet-blink" src="assets/pets/scene-toll-blink.png" alt="" aria-hidden="true">
+        </div>
+        <p>还没有过路记录</p>
+        <p class="empty-hint">开过收费路段就记一笔，我帮花花和租车套餐比一比谁划算</p>
+      </div>
+
+      <!-- 租车套餐对比 -->
+      <div id="toll-compare-section" class="toll-compare hidden">
+        <h3 class="toll-compare-title">📊 租车套餐对比</h3>
+        <div id="toll-compare-content"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===== 模态框 ===== -->
+<div id="modal-overlay" class="modal-overlay hidden" onclick="modalClose()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ===== 全屏图片查看 ===== -->
+<div id="image-viewer" class="modal-overlay hidden" onclick="imageViewerClose()">
+  <span class="iv-close">✕</span>
+  <img id="iv-img" class="iv-image" alt="">
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
